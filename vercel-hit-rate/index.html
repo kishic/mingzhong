@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>命中率精确模拟器 (带曲线图)</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #fff; color: #000; padding: 40px; margin: 0; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .section { background: #f9f9f9; padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 1px solid #ccc; }
+        h2 { margin: 0 0 20px 0; color: #007bff; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .input-group { margin: 15px 0; }
+        label { display: block; font-size: 13px; margin-bottom: 8px; color: #333; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; background: #fff; color: #000; border-radius: 8px; font-size: 18px; box-sizing: border-box; }
+        input:focus { border-color: #007bff; outline: none; box-shadow: 0 0 8px rgba(0, 123, 255, 0.3); }
+        .result { margin-top: 20px; padding: 20px; background: #fff; border-radius: 10px; border: 1px solid #ccc; text-align: center; }
+        .rate-val { font-size: 36px; font-weight: bold; color: #007bff; font-family: "Courier New", monospace; }
+        .data-note { font-size: 11px; color: #666; margin-top: 10px; }
+        .status { min-height: 18px; font-size: 12px; color: #666; margin-top: 10px; }
+        .status.error { color: #c62828; }
+        #chartContainer { margin-top: 30px; background: #fff; padding: 20px; border-radius: 15px; border: 1px solid #ccc; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="section">
+        <h2>功能 1：基于差值 (Diff)</h2>
+        <div class="input-group">
+            <label for="diffInput">输入差值 (命中 - 格挡)</label>
+            <input type="number" id="diffInput" placeholder="输入差值，如 -1526">
+        </div>
+        <div class="result">
+            <div class="rate-val" id="res1">-- %</div>
+            <div class="data-note">通过后端接口返回结果</div>
+            <div class="status" id="status1"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>功能 2：基于实际数值</h2>
+        <div class="input-group">
+            <label for="hitInput">命中值 (Hit)</label>
+            <input type="number" id="hitInput">
+        </div>
+        <div class="input-group">
+            <label for="blockInput">目标格挡 (Block)</label>
+            <input type="number" id="blockInput" value="15763">
+        </div>
+        <div class="result">
+            <div class="rate-val" id="res2">-- %</div>
+            <div class="data-note" id="diffShow">等待输入...</div>
+            <div class="status" id="status2"></div>
+        </div>
+    </div>
+
+    <div class="section" id="chartContainer">
+        <h2>命中率曲线图</h2>
+        <canvas id="hitRateChart"></canvas>
+    </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
